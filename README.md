@@ -27,6 +27,7 @@ Paris
 ## Why
 
 Q: Why not just use Claude Code ?
+
 A: This is a simple quick-and-dirty one-liner, without all the hassle to create and setup a claude-code project and with smaller token usage
 
 ## How it Works
