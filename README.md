@@ -39,32 +39,5 @@ It sends basic local info to help guide the LLM:
 
 ### Homebrew (macOS/Linux)
 
-1. Create a `homebrew-tap` repository on GitHub and put `Formula/llm-cmd.rb` in it.
-2. Create a `v0.1.0` release of this project and compute the hash:
-   `curl -L <tarball-url> | shasum -a 256`
-3. Update `url` and `sha256` in the formula. Users then install with:
+Just copy llm_cmd to /usr/bin
 
-```bash
-brew tap YOUR_USERNAME/tap
-brew install llm-cmd
-```
-
-### apt
-
-Build the package: `./build-deb.sh` -> `build/llm-cmd_0.1.0_all.deb`
-
-Direct install:
-
-```bash
-sudo apt-get install ./llm-cmd_0.1.0_all.deb
-```
-
-For a plain `sudo apt-get install llm-cmd` (no manual download), publish the `.deb` in an APT
-repository (for example Cloudsmith, packagecloud, or GitHub Pages with `reprepro`) and have users
-add that repository to their `sources.list`.
-
-## Limitations
-
-- Only tested for simple prompts
-- Commands like `cd` run in a subshell and do not change your current shell.
-- The file names from `ls -la` are sent to the API. Edit `gather_context` if that is sensitive.
