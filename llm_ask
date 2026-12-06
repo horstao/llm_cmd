@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# llm_ask - asks a natural-language question using the Claude API and prints the answer.
+#
+# Environment variables:
+#   ANTHROPIC_API_KEY      API key (sent as x-api-key)
+#   ANTHROPIC_AUTH_TOKEN   alternative: Bearer token
+#   ANTHROPIC_BASE_URL     optional (default: https://api.anthropic.com)
+#   LLM_ASK_MODEL          optional, or ANTHROPIC_MODEL (default: claude-haiku-5-5)
+
+set -euo pipefail
+
+VERSION="0.1.0"
+BASE_URL="${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
+BASE_URL="${BASE_URL%/}"
+MODEL="${LLM_ASK_MODEL:-${ANTHROPIC_MODEL:-claude-haiku-5-5}}"
+
+die() { printf 'llm_ask: %s\n' "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Usage: llm_ask "your question in natural language"
+
+Examples:
+  llm_ask "what is the capital of France?"
+  llm_ask "explain how HTTPS works in simple terms"
+
+Options:
+  -h, --help       show this help
+  -v, --version    show the version
+
+Environment: ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN), ANTHROPIC_BASE_URL, LLM_ASK_MODEL
+EOF
+}
+
+case "${1:-}" in
+  -h|--help) usage; exit 0 ;;
+  -v|--version) echo "llm_ask $VERSION"; exit 0 ;;
+  "") usage >&2; exit 1 ;;
+esac
+
+QUESTION="$*"
+
+command -v curl >/dev/null 2>&1 || die "curl not found"
+command -v jq   >/dev/null 2>&1 || die "jq not found"
+
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  AUTH_HEADER="x-api-key: $ANTHROPIC_API_KEY"
+elif [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then
+  AUTH_HEADER="Authorization: Bearer $ANTHROPIC_AUTH_TOKEN"
+else
+  die "set ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN)"
+fi
+
+SYSTEM_PROMPT="$(cat <<'EOF'
+You are a helpful assistant. Answer questions clearly and concisely.
+EOF
+)"
+
+USER_MSG="$QUESTION"
+
+PAYLOAD="$(jq -n \
+  --arg model "$MODEL" \
+  --arg system "$SYSTEM_PROMPT" \
+  --arg user "$USER_MSG" \
+  '{model:$model, max_tokens:2048, system:$system,
+    messages:[{role:"user", content:$user}]}')"
+
+# ---------- API call ----------
+# Headers are passed via stdin (-K -) so the key never shows up in `ps`.
+TMP="$(mktemp)"
+trap 'rm -f "$TMP"' EXIT
+printf '%s' "$PAYLOAD" > "$TMP"
+
+printf 'Asking %s...\n' "$MODEL" >&2
+
+RESPONSE="$(curl -sS --max-time 60 -w '\n%{http_code}' -K - \
+  --data-binary "@$TMP" "$BASE_URL/v1/messages" <<EOF
+header = "content-type: application/json"
+header = "anthropic-version: 2023-06-01"
+header = "$AUTH_HEADER"
+EOF
+)" || die "could not reach the API"
+
+rm -f "$TMP"
+
+HTTP_CODE="${RESPONSE##*$'\n'}"
+BODY="${RESPONSE%$'\n'*}"
+
+if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+  ERR_TYPE="$(printf '%s' "$BODY" | jq -r '.error.type // empty' 2>/dev/null || true)"
+  ERR_MSG="$(printf '%s' "$BODY" | jq -r '.error.message // empty' 2>/dev/null || true)"
+  printf 'llm_ask: API error (HTTP %s)\n' "$HTTP_CODE" >&2
+  if [ -n "$ERR_MSG" ]; then
+    printf '  type:    %s\n  message: %s\n' "${ERR_TYPE:-unknown}" "$ERR_MSG" >&2
+  else
+    # not the usual JSON error shape: show the raw response body
+    printf '  response body:\n%s\n' "$BODY" >&2
+  fi
+  exit 1
+fi
+
+ANSWER="$(printf '%s' "$BODY" | jq -r '[.content[]? | select(.type=="text") | .text] | join("")')"
+
+[ -n "$ANSWER" ] || die "the API returned no answer"
+
+# print the answer to stdout
+printf '%s\n' "$ANSWER"

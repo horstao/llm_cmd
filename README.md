@@ -13,6 +13,17 @@ Press Enter to run, Ctrl+C to cancel
 
 ```
 
+# llm_ask
+
+Ask a natural-language question and print the answer — no execution, just the LLM output.
+
+How to Use:
+```bash
+> llm_ask "what is the capital of France?"
+Asking claude-haiku-5-5...
+Paris
+```
+
 ## Why
 
 Q: Why not just use Claude Code ?
@@ -38,7 +49,8 @@ It sends basic local info to help guide the LLM:
 | `ANTHROPIC_API_KEY` | API key |
 | `ANTHROPIC_AUTH_TOKEN` | Alternative: Bearer token |
 | `ANTHROPIC_BASE_URL` | Optional (default `https://api.anthropic.com`) |
-| `LLM_CMD_MODEL` / `ANTHROPIC_MODEL` | Optional (default `claude-haiku-5-5`) |
+| `LLM_CMD_MODEL` / `ANTHROPIC_MODEL` | Optional (default `claude-haiku-5-5`), for `llm_cmd` |
+| `LLM_ASK_MODEL` | Optional (default `claude-haiku-5-5`), for `llm_ask` |
 
 ## Installation
 

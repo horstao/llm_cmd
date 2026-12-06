@@ -10,9 +10,11 @@ class LlmCmd < Formula
 
   def install
     bin.install "llm_cmd"
+    bin.install "llm_ask"
   end
 
   test do
     assert_match "Usage:", shell_output("#{bin}/llm_cmd --help")
+    assert_match "Usage:", shell_output("#{bin}/llm_ask --help")
   end
 end
