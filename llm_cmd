@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# llm_cmd - turns a natural-language request into a bash command using the Claude API,
+# shows it for confirmation (Enter) and then runs it.
+#
+# Environment variables:
+#   ANTHROPIC_API_KEY      API key (sent as x-api-key)
+#   ANTHROPIC_AUTH_TOKEN   alternative: Bearer token
+#   ANTHROPIC_BASE_URL     optional (default: https://api.anthropic.com)
+#   LLM_CMD_MODEL          optional, or ANTHROPIC_MODEL (default: claude-haiku-5-5)
+
+set -euo pipefail
+
+VERSION="0.1.0"
+BASE_URL="${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
+BASE_URL="${BASE_URL%/}"
+MODEL="${LLM_CMD_MODEL:-${ANTHROPIC_MODEL:-claude-haiku-5-5}}"
+
+die() { printf 'llm_cmd: %s\n' "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Usage: llm_cmd "what you want to do, in natural language"
+
+Examples:
+  llm_cmd "list the 5 largest files in this folder"
+  llm_cmd "show what is using port 8080"
+
+Options:
+  -h, --help       show this help
+  -v, --version    show the version
+
+Environment: ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN), ANTHROPIC_BASE_URL, LLM_CMD_MODEL
+EOF
+}
+
+case "${1:-}" in
+  -h|--help) usage; exit 0 ;;
+  -v|--version) echo "llm_cmd $VERSION"; exit 0 ;;
+  "") usage >&2; exit 1 ;;
+esac
+
+REQUEST="$*"
+
+command -v curl >/dev/null 2>&1 || die "curl not found"
+command -v jq   >/dev/null 2>&1 || die "jq not found"
+[ -r /dev/tty ] || die "no terminal (/dev/tty) available to ask for confirmation"
+
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  AUTH_HEADER="x-api-key: $ANTHROPIC_API_KEY"
+elif [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then
+  AUTH_HEADER="Authorization: Bearer $ANTHROPIC_AUTH_TOKEN"
+else
+  die "set ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN)"
+fi
+
+# ---------- system context ----------
+gather_context() {
+  echo "## pwd";        pwd
+  echo "## uname -a";   uname -a
+  if [ "$(uname -s)" = "Darwin" ]; then
+    echo "## sw_vers";  sw_vers 2>/dev/null || true
+  elif [ -r /etc/os-release ]; then
+    echo "## distro";   ( . /etc/os-release; echo "${PRETTY_NAME:-unknown}" )
+  fi
+  echo "## whoami";     whoami
+  echo "## SHELL";      echo "${SHELL:-unknown}"
+  echo "## ls -la (first 50 lines)"
+  ls -la 2>/dev/null | head -n 50 || true
+}
+
+CONTEXT="$(gather_context)"
+
+SYSTEM_PROMPT="$(cat <<'EOF'
+You convert natural-language requests into ONE bash shell command.
+Rules:
+- Reply with ONLY the command. No markdown, no backticks, no explanations.
+- Use tools compatible with the reported OS (macOS ships BSD utilities; Linux ships GNU).
+- Prefer a single command or pipeline (&& and | are fine).
+- Avoid destructive actions unless the request explicitly asks for them; prefer safer variants.
+- If the request is impossible or too ambiguous, reply with ONE line starting with "# " explaining why.
+EOF
+)"
+
+USER_MSG="$(printf 'System context:\n%s\n\nRequest: %s\n' "$CONTEXT" "$REQUEST")"
+
+PAYLOAD="$(jq -n \
+  --arg model "$MODEL" \
+  --arg system "$SYSTEM_PROMPT" \
+  --arg user "$USER_MSG" \
+  '{model:$model, max_tokens:1024, system:$system,
+    messages:[{role:"user", content:$user}]}')"
+
+# ---------- API call ----------
+# Headers are passed via stdin (-K -) so the key never shows up in `ps`.
+TMP="$(mktemp)"
+trap 'rm -f "$TMP"' EXIT
+printf '%s' "$PAYLOAD" > "$TMP"
+
+printf 'Asking %s...\n' "$MODEL" >&2
+
+RESPONSE="$(curl -sS --max-time 60 -w '\n%{http_code}' -K - \
+  --data-binary "@$TMP" "$BASE_URL/v1/messages" <<EOF
+header = "content-type: application/json"
+header = "anthropic-version: 2023-06-01"
+header = "$AUTH_HEADER"
+EOF
+)" || die "could not reach the API"
+
+rm -f "$TMP"
+
+HTTP_CODE="${RESPONSE##*$'\n'}"
+BODY="${RESPONSE%$'\n'*}"
+
+if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+  MSG="$(printf '%s' "$BODY" | jq -r '.error.message // empty' 2>/dev/null || true)"
+  die "API returned HTTP $HTTP_CODE${MSG:+: $MSG}"
+fi
+
+CMD="$(printf '%s' "$BODY" | jq -r '[.content[]? | select(.type=="text") | .text] | join("")')"
+# strip markdown fences and blank lines in case the model adds them
+CMD="$(printf '%s\n' "$CMD" | sed -e '/^[[:space:]]*```/d' -e '/^[[:space:]]*$/d')"
+
+[ -n "$CMD" ] || die "the API returned no command"
+
+# the model declined or asked for clarification
+case "$CMD" in
+  "#"*) printf '%s\n' "$CMD" >&2; exit 0 ;;
+esac
+
+# ---------- confirm and run ----------
+trap 'printf "\nCancelled.\n" >&2; exit 130' INT
+
+printf '\n\033[1;36m%s\033[0m\n\n' "$CMD" >&2
+printf 'Press Enter to run, Ctrl+C to cancel ' >&2
+IFS= read -r _ < /dev/tty || exit 1
+
+trap - INT EXIT
+exec bash -c "$CMD"

@@ -1,2 +1,55 @@
 # llm_cmd
-LLM_cmd is a bash tool to use llms to create bash commands
+
+Natural language to bash command, via the Claude API, with confirmation before running.
+
+
+```bash
+export ANTHROPIC_API_KEY="sk-ant-..."
+llm_cmd "list the 5 largest files in this folder"
+```
+
+How it works: it collects `pwd`, `uname -a`, distro/`sw_vers`, `whoami`, `$SHELL` and `ls -la`,
+sends them with your request to Claude, shows the suggested command, then
+**Enter** runs it and **Ctrl+C** cancels.
+
+## Environment variables
+
+| Variable | Purpose |
+|---|---|
+| `ANTHROPIC_API_KEY` | API key |
+| `ANTHROPIC_AUTH_TOKEN` | Alternative: Bearer token |
+| `ANTHROPIC_BASE_URL` | Optional (default `https://api.anthropic.com`) |
+| `LLM_CMD_MODEL` / `ANTHROPIC_MODEL` | Optional (default `claude-haiku-5-5`) |
+
+## Installation
+
+### Homebrew (macOS/Linux)
+
+1. Create a `homebrew-tap` repository on GitHub and put `Formula/llm-cmd.rb` in it.
+2. Create a `v0.1.0` release of this project and compute the hash:
+   `curl -L <tarball-url> | shasum -a 256`
+3. Update `url` and `sha256` in the formula. Users then install with:
+
+```bash
+brew tap YOUR_USERNAME/tap
+brew install llm-cmd
+```
+
+### apt
+
+Build the package: `./build-deb.sh` -> `build/llm-cmd_0.1.0_all.deb`
+
+Direct install:
+
+```bash
+sudo apt-get install ./llm-cmd_0.1.0_all.deb
+```
+
+For a plain `sudo apt-get install llm-cmd` (no manual download), publish the `.deb` in an APT
+repository (for example Cloudsmith, packagecloud, or GitHub Pages with `reprepro`) and have users
+add that repository to their `sources.list`.
+
+## Limitations
+
+- Commands like `cd` run in a subshell and do not change your current shell.
+- The file names from `ls -la` are sent to the API. Edit `gather_context` if that is sensitive.
