@@ -73,7 +73,7 @@ printf '%s' "$PAYLOAD" > "$TMP"
 
 printf 'Asking %s...\n' "$MODEL" >&2
 
-RESPONSE="$(curl -sS --max-time 60 -w '\n%{http_code}' -K - \
+RESPONSE="$(curl -sS --max-time 30 -w '\n%{http_code}' -K - \
   --data-binary "@$TMP" "$BASE_URL/v1/messages" <<EOF
 header = "content-type: application/json"
 header = "anthropic-version: 2023-06-01"
