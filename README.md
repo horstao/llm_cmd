@@ -52,6 +52,8 @@ It sends basic local info to help guide the LLM:
 | `LLM_CMD_MODEL` / `ANTHROPIC_MODEL` | Optional (default `claude-haiku-5-5`), for `llm_cmd` |
 | `LLM_ASK_MODEL` | Optional (default `claude-haiku-5-5`), for `llm_ask` |
 
+OBS: Works great with openrouter/free models
+
 ## Installation
 
 ### Homebrew (macOS/Linux)
