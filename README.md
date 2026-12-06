@@ -2,15 +2,29 @@
 
 Natural language to bash command, via the Claude API, with confirmation before running.
 
-
+How to Use:
 ```bash
-export ANTHROPIC_API_KEY="sk-ant-..."
-llm_cmd "list the 5 largest files in this folder"
+> llm_cmd "list the 5 largest files in this folder"
+Asking claude-haiku-5-5...
+
+find . -maxdepth 1 -type f -exec stat -f '%z %N' {} + | sort -rn | head -n 5
+
+Press Enter to run, Ctrl+C to cancel 
+
 ```
 
-How it works: it collects `pwd`, `uname -a`, distro/`sw_vers`, `whoami`, `$SHELL` and `ls -la`,
-sends them with your request to Claude, shows the suggested command, then
-**Enter** runs it and **Ctrl+C** cancels.
+## How it Works
+
+It asks Claude to run bash commands, shows the suggested command, then **Enter** runs it and **Ctrl+C** cancels
+
+It sends basic local info to help guide the LLM:
+   - `pwd`
+   - `uname -a`
+   - distro/`sw_vers`
+   - `whoami`
+   - `$SHELL` 
+   - `ls -la`
+
 
 ## Environment variables
 
@@ -51,5 +65,6 @@ add that repository to their `sources.list`.
 
 ## Limitations
 
+- Only tested for simple prompts
 - Commands like `cd` run in a subshell and do not change your current shell.
 - The file names from `ls -la` are sent to the API. Edit `gather_context` if that is sensitive.

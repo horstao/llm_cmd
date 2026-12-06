@@ -112,8 +112,16 @@ HTTP_CODE="${RESPONSE##*$'\n'}"
 BODY="${RESPONSE%$'\n'*}"
 
 if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
-  MSG="$(printf '%s' "$BODY" | jq -r '.error.message // empty' 2>/dev/null || true)"
-  die "API returned HTTP $HTTP_CODE${MSG:+: $MSG}"
+  ERR_TYPE="$(printf '%s' "$BODY" | jq -r '.error.type // empty' 2>/dev/null || true)"
+  ERR_MSG="$(printf '%s' "$BODY" | jq -r '.error.message // empty' 2>/dev/null || true)"
+  printf 'llm_cmd: API error (HTTP %s)\n' "$HTTP_CODE" >&2
+  if [ -n "$ERR_MSG" ]; then
+    printf '  type:    %s\n  message: %s\n' "${ERR_TYPE:-unknown}" "$ERR_MSG" >&2
+  else
+    # not the usual JSON error shape: show the raw response body
+    printf '  response body:\n%s\n' "$BODY" >&2
+  fi
+  exit 1
 fi
 
 CMD="$(printf '%s' "$BODY" | jq -r '[.content[]? | select(.type=="text") | .text] | join("")')"
