@@ -13,6 +13,11 @@ Press Enter to run, Ctrl+C to cancel
 
 ```
 
+## Why
+
+Q: Why not just use Claude Code ?
+A: This is a simple quick-and-dirty one-liner, without all the hassle to create and setup a claude-code project
+
 ## How it Works
 
 It asks Claude to run bash commands, shows the suggested command, then **Enter** runs it and **Ctrl+C** cancels
