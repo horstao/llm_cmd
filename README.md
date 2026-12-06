@@ -27,7 +27,7 @@ Paris
 ## Why
 
 Q: Why not just use Claude Code ?
-A: This is a simple quick-and-dirty one-liner, without all the hassle to create and setup a claude-code project
+A: This is a simple quick-and-dirty one-liner, without all the hassle to create and setup a claude-code project and with smaller token usage
 
 ## How it Works
 
@@ -36,7 +36,6 @@ It asks Claude to run bash commands, shows the suggested command, then **Enter**
 It sends basic local info to help guide the LLM:
    - `pwd`
    - `uname -a`
-   - distro/`sw_vers`
    - `whoami`
    - `$SHELL` 
    - `ls -la`
@@ -56,5 +55,7 @@ It sends basic local info to help guide the LLM:
 
 ### Homebrew (macOS/Linux)
 
-Just copy llm_cmd to /usr/bin
+Just copy llm_cmd and llm_ask to:
+ - /usr/bin on Linux
+ - /opt/homebrew/bin on Macs
 
