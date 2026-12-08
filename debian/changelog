@@ -1,0 +1,7 @@
+llm-cmd (0.1.0-1) unstable; urgency=medium
+
+  * Initial Debian package.
+  * Add LLM-powered shell command generation.
+  * Support Bash and Zsh integrations.
+
+ -- Horst Erdmann <horstao@gmail.com>  Mon, 07 Dec 2026 21:00:00 -0300

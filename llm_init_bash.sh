@@ -9,11 +9,10 @@
 
 # Instructions:
 # Add to ~/.bashrc:
-#   source ~/Projects/llm_cmd/llm_init_bash.sh
+#   source /usr/lib/llm-cmd/llm_init_bash.sh
 
-# Find llm_cmd.sh relative to this init file, even when sourced.
-_llm_cmd_init_file="${BASH_SOURCE[0]}"
-LLM_CMD_SCRIPT="${LLM_CMD_SCRIPT:-$(cd -- "$(dirname -- "$_llm_cmd_init_file")" && pwd)/llm_cmd.sh}"
+# Installs on /usr/lib/llm-cmd
+LLM_CMD_SCRIPT="${LLM_CMD_SCRIPT:-/usr/lib/llm-cmd/llm_cmd.sh}"
 
 _llm_cmd_bash_insert() {
     READLINE_LINE="${_LLM_CMD_PENDING}"

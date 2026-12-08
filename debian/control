@@ -1,0 +1,17 @@
+Source: llm-cmd
+Section: utils
+Priority: optional
+Maintainer: Horst Erdmann
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/horstao/llm-cmd
+
+Package: llm-cmd
+Architecture: all
+Depends: ${misc:Depends}, bash, curl, jq
+Recommends: zsh
+Description: Natural language to shell command helper
+ Converts natural language requests into shell commands using an LLM.
+ Inserts generated commands into the interactive Bash or Zsh prompt
+ without executing them automatically.

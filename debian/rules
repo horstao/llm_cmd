@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	@:
+
+override_dh_auto_install:
+	install -D -m 0755 llm_cmd.sh \
+		debian/tmp/usr/lib/llm-cmd/llm_cmd.sh
+
+	install -D -m 0644 llm_init_bash.sh \
+		debian/tmp/usr/share/llm-cmd/llm_init_bash.sh
+
+override_dh_auto_test:
+	@:
