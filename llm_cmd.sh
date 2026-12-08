@@ -1,22 +1,25 @@
 #!/usr/bin/env bash
-# llm_cmd - turns a natural-language request into a bash command using the Claude API,
-# shows it for confirmation (Enter) and then runs it.
+###############################################################################
+# llm_cmd.sh - Convert a natural-language request into one shell command.
 #
-# Environment variables:
-#   ANTHROPIC_API_KEY      API key (sent as x-api-key)
-#   ANTHROPIC_AUTH_TOKEN   alternative: Bearer token
-#   ANTHROPIC_BASE_URL     optional (default: https://api.anthropic.com)
-#   LLM_CMD_MODEL          optional, or ANTHROPIC_MODEL (default: claude-haiku-5-5)
+# The shell integration files call this script directly. The user-facing
+# command is the shell function named "llm_cmd".
+#
+# Current backend: Anthropic Messages API.
+###############################################################################
 
+# Stop on errors, unset variables, and failed pipes
 set -euo pipefail
 
-VERSION="0.1.0"
+# Load environment variables
 BASE_URL="${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
 BASE_URL="${BASE_URL%/}"
 MODEL="${LLM_CMD_MODEL:-${ANTHROPIC_MODEL:-claude-haiku-5-5}}"
 
+# Prints an error message and exit
 die() { printf 'llm_cmd: %s\n' "$*" >&2; exit 1; }
 
+# Usage message
 usage() {
   cat <<EOF
 Usage: llm_cmd "what you want to do, in natural language"
@@ -27,7 +30,8 @@ Examples:
 
 Options:
   -h, --help       show this help
-  -v, --version    show the version
+  --init           print the shell functions that type the command onto your prompt
+                   (add to ~/.bashrc or ~/.zshrc:  eval "\$(llm_cmd --init)")
 
 Environment: ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN), ANTHROPIC_BASE_URL, LLM_CMD_MODEL
 EOF
@@ -35,15 +39,14 @@ EOF
 
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
-  -v|--version) echo "llm_cmd $VERSION"; exit 0 ;;
   "") usage >&2; exit 1 ;;
 esac
 
 REQUEST="$*"
 
+# Check Requirements
 command -v curl >/dev/null 2>&1 || die "curl not found"
 command -v jq   >/dev/null 2>&1 || die "jq not found"
-[ -r /dev/tty ] || die "no terminal (/dev/tty) available to ask for confirmation"
 
 if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
   AUTH_HEADER="x-api-key: $ANTHROPIC_API_KEY"
@@ -53,7 +56,7 @@ else
   die "set ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN)"
 fi
 
-# ---------- system context ----------
+# Build Prompt
 gather_context() {
   echo "## pwd";        pwd
   echo "## uname -a";   uname -a
@@ -76,8 +79,8 @@ Rules:
 - Reply with ONLY the command. No markdown, no backticks, no explanations.
 - Use tools compatible with the reported OS (macOS ships BSD utilities; Linux ships GNU).
 - Prefer a single command or pipeline (&& and | are fine).
-- Avoid destructive actions unless the request explicitly asks for them; prefer safer variants.
 - If the request is impossible or too ambiguous, reply with ONE line starting with "# " explaining why.
+- Never return destructive commands (rm -rf, dd, mkfs, truncating or overwriting files, etc.). Instead reply with: echo 'USE WITH CAUTION: <the command>' so the user can copy and paste the command if they really want to run it.
 EOF
 )"
 
@@ -90,7 +93,7 @@ PAYLOAD="$(jq -n \
   '{model:$model, max_tokens:1024, system:$system,
     messages:[{role:"user", content:$user}]}')"
 
-# ---------- API call ----------
+# Call the API
 # Headers are passed via stdin (-K -) so the key never shows up in `ps`.
 TMP="$(mktemp)"
 trap 'rm -f "$TMP"' EXIT
@@ -130,17 +133,10 @@ CMD="$(printf '%s\n' "$CMD" | sed -e '/^[[:space:]]*```/d' -e '/^[[:space:]]*$/d
 
 [ -n "$CMD" ] || die "the API returned no command"
 
-# the model declined or asked for clarification
+# the model declined or asked for clarification: show it, print nothing to stdout
 case "$CMD" in
   "#"*) printf '%s\n' "$CMD" >&2; exit 0 ;;
 esac
 
-# ---------- confirm and run ----------
-trap 'printf "\nCancelled.\n" >&2; exit 130' INT
-
-printf '\n\033[1;36m%s\033[0m\n\n' "$CMD" >&2
-printf 'Press Enter to run, Ctrl+C to cancel ' >&2
-IFS= read -r _ < /dev/tty || exit 1
-
-trap - INT EXIT
-exec bash -c "$CMD"
+# Contract: stdout contains ONLY the command.
+printf '%s\n' "$CMD"
