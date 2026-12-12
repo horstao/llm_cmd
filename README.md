@@ -1,6 +1,6 @@
 # llm_cmd
 
-Natural language to bash command, via the Claude API, with confirmation before running.
+Natural language to bash command, with confirmation before running.
 
 How to Use:
 ```bash
@@ -48,17 +48,35 @@ It sends basic local info to help guide the LLM:
 |---|---|
 | `ANTHROPIC_API_KEY` | API key |
 | `ANTHROPIC_AUTH_TOKEN` | Alternative: Bearer token |
-| `ANTHROPIC_BASE_URL` | Optional (default `https://api.anthropic.com`) |
-| `LLM_CMD_MODEL` / `ANTHROPIC_MODEL` | Optional (default `claude-haiku-5-5`), for `llm_cmd` |
-| `LLM_ASK_MODEL` | Optional (default `claude-haiku-5-5`), for `llm_ask` |
+| `ANTHROPIC_BASE_URL` | Optional (default `https://openrouter.ai/api`) |
+| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | Optional (default `openrouter/free`) |
 
 OBS: Works great with openrouter/free models
 
-## Installation
+## Manual Installation
 
-### Homebrew (macOS/Linux)
+### Linux - Bash
 
-Just copy llm_cmd and llm_ask to:
- - /usr/bin on Linux
- - /opt/homebrew/bin on Macs
+1 - Copy llm_ask to /usr/bin
 
+2 - Create this directory:
+   - /usr/lib/llm_cmd
+
+3 - Copy this files to `/usr/lib/llm_cmd`
+   - llm_cmd.sh
+   - llm_init_bash.sh
+
+4 - Add this line to ~/.bashrc:
+`source /usr/lib/llm_cmd/llm_init_bash.sh`
+
+
+### MacOS - Zsh
+
+Copy these files /usr/bin:
+   - llm_ask
+   - llm_cmd.sh
+   - llm_init_zsh.sh
+
+add this line to ~/.bashrc:
+`source /usr/bin/llm_init_zsh.sh`
+ 

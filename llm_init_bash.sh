@@ -11,8 +11,8 @@
 # Add to ~/.bashrc:
 #   source /usr/lib/llm-cmd/llm_init_bash.sh
 
-# Installs on /usr/lib/llm-cmd
-LLM_CMD_SCRIPT="${LLM_CMD_SCRIPT:-/usr/lib/llm-cmd/llm_cmd.sh}"
+# Installs on /usr/lib/llm_cmd
+LLM_CMD_SCRIPT="/usr/lib/llm_cmd/llm_cmd.sh"
 
 _llm_cmd_bash_insert() {
     READLINE_LINE="${_LLM_CMD_PENDING}"
