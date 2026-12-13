@@ -1,0 +1,19 @@
+Architectures: all
+Codename: stable
+Date: Sun, 13 Dec 2026 00:46:46 +0000
+Description: APT repository for llm-cmd
+Label: llm-cmd
+Origin: llm-cmd
+Suite: stable
+MD5Sum:
+ b61ebd9854fa20ff3caaaeec9d5f6fa9              662 Packages
+ 2596e10f871a04704cc055c0ac3ca433              476 Packages.gz
+SHA1:
+ 23ded4ee70d8f140844ef635e4b0d8cca08c3333              662 Packages
+ 9651cb85b12d2dfccb41462a23bfe6ec4319fadc              476 Packages.gz
+SHA256:
+ 3c665b426188082a9e00f343c8e9d39bb12201ec13652f73a643d2defe62a515              662 Packages
+ aefe4454338e4269cf50b0bbc7ae63c45bbc3e5e91dfe06043428c728971fb61              476 Packages.gz
+SHA512:
+ ac736535d5041382ea053b37aa6853530f1a051036cd67635eaa642db1936a3b22206d4e739c5651f14e6178ade65749364135850cb75afc28bded1bf21daeb1              662 Packages
+ 2fa07d2653603fb585d3652dd9f25d7fa83eb40f45cf524c8484d345a68b7300977a3c4aa3c2dfa379283d623bb34d71bcd0e97df06cd8aa79270e753e7bc642              476 Packages.gz

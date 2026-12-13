@@ -1,0 +1,20 @@
+Package: llm-cmd
+Version: 0.2
+Architecture: all
+Maintainer: Horst Erdmann <horstao@gmail.com>
+Installed-Size: 25
+Depends: curl, jq
+Recommends: zsh
+Filename: ./llm-cmd_0.2_all.deb
+Size: 5944
+MD5sum: 253060cc7edaa07a1dca2322a8a163c7
+SHA1: 879677e5bb676d0d67e5ce24547b6022381aee44
+SHA256: c28a6976160ad0b769f468f0aa65da4941719e25cecd6136171a10fc844f0107
+Section: utils
+Priority: optional
+Homepage: https://github.com/horstao/llm_cmd
+Description: Natural language to shell command helper
+ Converts natural language requests into shell commands using an LLM.
+ Inserts generated commands into the interactive Bash or Zsh prompt
+ without executing them automatically.
+

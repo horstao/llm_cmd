@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: all
+Codename: stable
+Date: Sun, 13 Dec 2026 00:46:46 +0000
+Description: APT repository for llm-cmd
+Label: llm-cmd
+Origin: llm-cmd
+Suite: stable
+MD5Sum:
+ b61ebd9854fa20ff3caaaeec9d5f6fa9              662 Packages
+ 2596e10f871a04704cc055c0ac3ca433              476 Packages.gz
+SHA1:
+ 23ded4ee70d8f140844ef635e4b0d8cca08c3333              662 Packages
+ 9651cb85b12d2dfccb41462a23bfe6ec4319fadc              476 Packages.gz
+SHA256:
+ 3c665b426188082a9e00f343c8e9d39bb12201ec13652f73a643d2defe62a515              662 Packages
+ aefe4454338e4269cf50b0bbc7ae63c45bbc3e5e91dfe06043428c728971fb61              476 Packages.gz
+SHA512:
+ ac736535d5041382ea053b37aa6853530f1a051036cd67635eaa642db1936a3b22206d4e739c5651f14e6178ade65749364135850cb75afc28bded1bf21daeb1              662 Packages
+ 2fa07d2653603fb585d3652dd9f25d7fa83eb40f45cf524c8484d345a68b7300977a3c4aa3c2dfa379283d623bb34d71bcd0e97df06cd8aa79270e753e7bc642              476 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEQFt4ePRg6JcOuFuYKFg8cCMx9wsFAmsd6vYACgkQKFg8cCMx
+9wtMrw/9FjT6A/i26zxvCzoMWWyS+tuwPykEl/Qs2OO1x5AYZY+NdABV1d/Sfou4
+BSAUxPFp8i2/fZT0o+hsic4O4P5iOZj43bLQSgZ1915UQQV1VbdQH/qM5PHcA0nb
+MVxYEbLaXaRLLuUVEbk0mezLVvAZ+Mf16wdSxsL9gFJhJZ3tzHHt6efOkIF/IQaH
+tmEAaPkbBJtMxuhKBOLi8FkE64ACzZaqzqdEABV+Zaq4+Pl+5FuFt/AQrZzXIbLl
+Vo502ynU7fth0D+z6u8EJx+OURCR3HJtPKLy5PKEhmE6JKjXBanFZIrfqIu9DIl3
+XcAk8tNS3+BR6sSCI1f8PAwIWiUWhSQQEkEd5OG15W+JIcyTCnTFpld6UOQvj5XE
+4tBUclENwMJSUCgBIvrL3qeqr0picvH+6tsF6ecxbIDeB39Nqc7Lg49M/JnkEUHt
+aTh4yYj283Gh1KzDvC6FEWU8MaXvfmqxjBk2/NddlJDKx6pqO5FELCU/BVz8kJGk
+KNGBbKgfzYGDv+u2D9mKjMIcAaxOQv7tZIVUn//PzkUR4wU4tjpaCp77qVp3N+Ik
++uWYO+fZfae2aHOs+tlMXnYVHKIP4SplWoeRq5lyeSqXO8rQbj/oAxDpOmJCpKWG
+2ObVPPxMXiUGULgAuSpPH/tq2B4iaHkgHNKUo2/bt+UNDu10Slk=
+=SeIs
+-----END PGP SIGNATURE-----

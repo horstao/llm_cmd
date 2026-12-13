@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>llm-cmd APT Repository</title></head>
+<body>
+<h1>llm-cmd APT Repository</h1>
+<p>Install <code>llm-cmd</code> (latest: <code>0.2</code>) on Debian/Ubuntu:</p>
+<pre><code>sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://horstao.github.io/llm_cmd/KEY.gpg | sudo tee /etc/apt/keyrings/llm-cmd.asc >/dev/null
+echo "deb [signed-by=/etc/apt/keyrings/llm-cmd.asc] https://horstao.github.io/llm_cmd ./" | sudo tee /etc/apt/sources.list.d/llm-cmd.list >/dev/null
+sudo apt-get update
+sudo apt-get install llm-cmd</code></pre>
+</body>
+</html>
