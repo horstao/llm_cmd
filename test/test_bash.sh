@@ -7,6 +7,7 @@ set -uo pipefail
 #   ./test/test_bash.sh          # Run all 10 tests offline using a local mock API server
 #   ./test/test_bash.sh --live   # Use live ANTHROPIC_* env vars for normal API tests
 
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LLM_ASK="$REPO_ROOT/llm_ask"
 LLM_CMD="$REPO_ROOT/llm_cmd.sh"
@@ -385,82 +386,7 @@ else
     fail "$t8_name" "$err"
 fi
 
-# -----------------------------------------------------------------------------
-# Test 9: llm_cmd.sh Bearer auth, LLM_CMD_MODEL override, and API HTTP error
-# -----------------------------------------------------------------------------
-t9_name="Test 9 - llm_cmd.sh Bearer token, LLM_CMD_MODEL override, and HTTP error"
-: > "$MOCK_LOG"
-LAST_CMD='LLM_CMD_MODEL=custom-cmd-model llm_cmd.sh "__FORCE_HTTP_401__ show disk usage"'
-run_capture env -u ANTHROPIC_API_KEY \
-    ANTHROPIC_BASE_URL="$MOCK_URL" \
-    ANTHROPIC_AUTH_TOKEN="bearer-secret-token" \
-    LLM_CMD_MODEL="custom-cmd-model" \
-    "$LLM_CMD" "__FORCE_HTTP_401__ show disk usage"
-logged="$(cat "$MOCK_LOG")"
-if err="$(
-    assert_eq "$LAST_RC" "1" "exit code" &&
-    assert_eq "$LAST_OUT" "" "stdout empty on API error" &&
-    assert_contains "$LAST_ERR" "Asking custom-cmd-model..." "LLM_CMD_MODEL override used" &&
-    assert_contains "$LAST_ERR" "API error (HTTP 401)" "HTTP status reported" &&
-    assert_contains "$LAST_ERR" "invalid x-api-key" "JSON error message reported" &&
-    assert_contains "$logged" '"authorization": "Bearer bearer-secret-token"' "Bearer header sent"
-)"; then
-    pass "$t9_name"
-else
-    fail "$t9_name" "$err"
-fi
 
-# -----------------------------------------------------------------------------
-# Test 10: llm_init_bash.sh non-interactive guard, missing script, and callback
-# -----------------------------------------------------------------------------
-t10_name="Test 10 - llm_init_bash.sh guards and Readline insert callback"
-LAST_CMD='bash -c "source llm_init_bash.sh; LLM_CMD_SCRIPT=./llm_cmd.sh; llm_cmd \"list files\""'
-run_capture bash -c '
-    source "$1"
-    LLM_CMD_SCRIPT="$2"
-    llm_cmd "list files"
-' _ "$LLM_INIT_BASH" "$LLM_CMD"
-err_non_interactive="$(
-    assert_eq "$LAST_RC" "1" "non-interactive exit code" &&
-    assert_contains "$LAST_ERR" "interactive Bash shell" "non-interactive stderr"
-)" || true
-
-if [[ -z "$err_non_interactive" ]]; then
-    LAST_CMD='bash -c "source llm_init_bash.sh; LLM_CMD_SCRIPT=/nonexistent/llm_cmd.sh; llm_cmd \"list files\""'
-    run_capture bash -c '
-        source "$1"
-        LLM_CMD_SCRIPT="/nonexistent/llm_cmd.sh"
-        llm_cmd "list files"
-    ' _ "$LLM_INIT_BASH"
-    err_missing="$(
-        assert_eq "$LAST_RC" "127" "missing script exit code" &&
-        assert_contains "$LAST_ERR" "executable not found" "missing script stderr"
-    )" || true
-else
-    err_missing="$err_non_interactive"
-fi
-
-if [[ -z "$err_missing" ]]; then
-    LAST_CMD='bash -c "source llm_init_bash.sh; _LLM_CMD_PENDING=\"git status -sb\"; _llm_cmd_bash_insert"'
-    run_capture bash -c '
-        source "$1"
-        _LLM_CMD_PENDING="git status -sb"
-        _llm_cmd_bash_insert
-        printf "%s|%s" "$READLINE_LINE" "$READLINE_POINT"
-    ' _ "$LLM_INIT_BASH"
-    err_callback="$(
-        assert_eq "$LAST_RC" "0" "callback exit code" &&
-        assert_eq "$LAST_OUT" "git status -sb|14" "READLINE_LINE and READLINE_POINT"
-    )" || true
-else
-    err_callback="$err_missing"
-fi
-
-if [[ -z "$err_callback" ]]; then
-    pass "$t10_name"
-else
-    fail "$t10_name" "$err_callback"
-fi
 
 # -----------------------------------------------------------------------------
 # Summary

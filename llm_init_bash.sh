@@ -10,10 +10,8 @@
 
 # Instructions:
 # Add to ~/.bashrc:
-#   source /usr/lib/llm_cmd/llm_init_bash.sh
+#   source /usr/bin/llm_init_bash.sh
 
-# Installs on /usr/lib/llm_cmd
-LLM_CMD_SCRIPT="/usr/lib/llm_cmd/llm_cmd.sh"
 
 _llm_cmd_bash_insert() {
     READLINE_LINE="${_LLM_CMD_PENDING}"
@@ -24,8 +22,8 @@ llm_cmd() {
     local cmd
     local rc
 
-    if [[ ! -x "$LLM_CMD_SCRIPT" ]]; then
-        printf 'llm_cmd: executable not found: %s\n' "$LLM_CMD_SCRIPT" >&2
+    if [[ ! -x "/usr/bin/llm_cmd.sh" ]]; then
+        printf 'llm_cmd: executable not found: %s\n' "/usr/bin/llm_cmd.sh" >&2
         return 127
     fi
 
@@ -34,7 +32,7 @@ llm_cmd() {
         return 1
     fi
 
-    cmd="$("$LLM_CMD_SCRIPT" "$@")" || {
+    cmd="$("/usr/bin/llm_cmd.sh" "$@")" || {
         rc=$?
         return "$rc"
     }

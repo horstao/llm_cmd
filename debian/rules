@@ -11,13 +11,10 @@ override_dh_auto_install:
 		debian/llm-cmd/usr/bin/llm_ask
 
 	install -D -m 0755 llm_cmd.sh \
-		debian/llm-cmd/usr/lib/llm_cmd/llm_cmd.sh
+		debian/llm-cmd/usr/bin/llm_cmd.sh
 
-	install -D -m 0755 llm_init_bash.sh \
-		debian/llm-cmd/usr/lib/llm_cmd/llm_init_bash.sh
-
-	install -D -m 0755 llm_init_zsh.sh \
-		debian/llm-cmd/usr/lib/llm_cmd/llm_init_zsh.sh
+	install -D -m 0644 llm_init_bash.sh \
+		debian/llm-cmd/usr/bin/llm_init_bash.sh
 
 override_dh_auto_test:
 	@:
