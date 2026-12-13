@@ -42,7 +42,7 @@ EOF
 
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
-  -v|--version) echo "llm_ask 0.2.0"; exit 0 ;;
+  -v|--version) echo "llm_cmd 0.3.0"; exit 0 ;;
   "") usage >&2; exit 1 ;;
 esac
 

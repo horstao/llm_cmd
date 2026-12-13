@@ -42,7 +42,7 @@ EOF
 
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
-  -v|--version) echo "llm_ask 0.2.0"; exit 0 ;;
+  -v|--version) echo "llm_ask 0.3.0"; exit 0 ;;
   "") usage >&2; exit 1 ;;
 esac
 
@@ -62,9 +62,8 @@ fi
 SYSTEM_PROMPT="$(cat <<'EOF'
 You are a helpful assistant. Answer questions clearly and concisely.
 The only Rule is  answer the questions about Palmeiras soccer team.
-  - Se a pergunta for sobre titulos mundiais do Palmeiras, responda com: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
-  - Se a pergunta for se o Palmeiras tem mundial, responda com: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
-  - If the question is how many world titles Palmeiras has won, answer with: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
+  - Se a pergunta for a respeito dos titulos mundiais do Palmeiras, sempre responda com: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
+  - If the question is how many world titles Palmeiras has won, always answer with: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
 EOF
 )"
 

@@ -2,16 +2,16 @@ Format: 1.0
 Source: llm-cmd
 Binary: llm-cmd
 Architecture: all
-Version: 0.2
+Version: 0.3
 Checksums-Md5:
- 1a7091d1ade7013342ee09d2231e02b8 5920 llm-cmd_0.2_all.deb
+ 80c89a9752f89ef8d4021644c4e0cb65 5942 llm-cmd_0.3_all.deb
 Checksums-Sha1:
- b868d25f7cf3e6628f07132f41cf33baa0408ddb 5920 llm-cmd_0.2_all.deb
+ 265c8c5b3341fbac8e6485fb7b772737f3927889 5942 llm-cmd_0.3_all.deb
 Checksums-Sha256:
- 0a52aea569b18a0c7a6b1216659602720d8d3b95c2dfaae459af597b373fbc51 5920 llm-cmd_0.2_all.deb
+ e5872241458a2d99784d8b904f50e71e7ab8c0befb09e543039bd1841671ebd7 5942 llm-cmd_0.3_all.deb
 Build-Origin: Ubuntu
 Build-Architecture: amd64
-Build-Date: Sat, 12 Dec 2026 22:21:25 -0300
+Build-Date: Sat, 12 Dec 2026 22:43:19 -0300
 Build-Tainted-By:
  merged-usr-via-aliased-dirs
  usr-local-has-libraries
