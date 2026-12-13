@@ -4,8 +4,8 @@ Natural language to bash command, with confirmation before running.
 
 Linux Instalation:
 ```bash
-curl -fsSLO https://github.com/horstao/llm_cmd/raw/main/dist/llm-cmd_0.3_all.deb \
-  && sudo apt install ./llm-cmd_0.3_all.deb \
+curl -fsSLO https://github.com/horstao/llm_cmd/raw/main/dist/llm-cmd_0.4_all.deb \
+  && sudo apt install ./llm-cmd_0.4_all.deb \
   && exec bash
 ```
 

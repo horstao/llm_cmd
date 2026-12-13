@@ -9,7 +9,7 @@ Homepage: https://github.com/horstao/llm_cmd
 
 Package: llm-cmd
 Architecture: all
-Depends: ${misc:Depends}, curl, jq
+Depends: ${misc:Depends}, curl, jq, git
 Recommends: zsh
 Description: Natural language to shell command helper
  Converts natural language requests into shell commands using an LLM.

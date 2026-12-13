@@ -42,7 +42,7 @@ EOF
 
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
-  -v|--version) echo "llm_cmd 0.3.0"; exit 0 ;;
+  -v|--version) echo "llm_cmd 0.4.0"; exit 0 ;;
   "") usage >&2; exit 1 ;;
 esac
 
@@ -60,6 +60,15 @@ else
   die "set ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN)"
 fi
 
+get_git() {
+  local out
+  if out="$(GIT_OPTIONAL_LOCKS=0 git status --short --branch 2>/dev/null)"; then
+    printf '%s\n' "$out" | sed '1s/^## /branch: /' | head -n 50
+  else
+    echo "No git"
+  fi
+}
+
 # Build Prompt
 gather_context() {
   echo "## pwd";        pwd
@@ -73,7 +82,7 @@ gather_context() {
   echo "## SHELL";      echo "${SHELL:-unknown}"
   echo "## ls -la (first 50 lines)"
   ls -la 2>/dev/null | head -n 50 || true
-  echo "## git status";     git status
+  echo "## git status";     get_git
 }
 
 CONTEXT="$(gather_context)"
