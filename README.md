@@ -2,6 +2,14 @@
 
 Natural language to bash command, with confirmation before running.
 
+Linux Instalation:
+```bash
+curl -fsSLO https://github.com/horstao/llm_cmd/raw/main/dist/llm-cmd_0.2_all.deb \
+  && sudo apt install ./llm-cmd_0.2_all.deb \
+  && exec bash
+```
+
+
 How to Use:
 ```bash
 > llm_cmd "list the 5 largest files in this folder"
