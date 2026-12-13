@@ -95,3 +95,15 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL="openrouter/free"
 `chmod +x /usr/lib/llm_cmd/llm_init_zsh.sh`
 
  
+## Scripts
+
+Run Unit-Tests:
+```bash
+bash test/test_bash.sh
+```   
+
+Create .deb Package:
+
+```bash
+bash scripts/build_deb.sh
+```   
