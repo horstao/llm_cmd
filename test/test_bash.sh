@@ -4,7 +4,7 @@ set -uo pipefail
 # test/test_bash.sh - Automated test suite for llm_ask, llm_cmd.sh, and llm_init_bash.sh
 #
 # Usage:
-#   ./test/test_bash.sh          # Run all 10 tests offline using a local mock API server
+#   ./test/test_bash.sh          # Run all tests offline using a local mock API server
 #   ./test/test_bash.sh --live   # Use live ANTHROPIC_* env vars for normal API tests
 
 
