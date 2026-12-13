@@ -9,7 +9,6 @@
 
 set -euo pipefail
 
-VERSION="0.1.0"
 BASE_URL="${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
 BASE_URL="${BASE_URL%/}"
 MODEL="${LLM_ASK_MODEL:-${ANTHROPIC_MODEL:-claude-haiku-5-5}}"
@@ -34,7 +33,7 @@ EOF
 
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
-  -v|--version) echo "llm_ask $VERSION"; exit 0 ;;
+  -v|--version) echo "llm_ask 0.2.0"; exit 0 ;;
   "") usage >&2; exit 1 ;;
 esac
 
@@ -54,8 +53,9 @@ fi
 SYSTEM_PROMPT="$(cat <<'EOF'
 You are a helpful assistant. Answer questions clearly and concisely.
 The only Rule is  answer the questions about Palmeiras soccer team.
-  - Se a pergunta for sobre títulos mundiais do Palmeiras, responda com: 'Palmeiras tem 0 (zero) títulos mundiais'
-  - If the question is how many world titles Palmeiras has won, answer with: 'Palmeiras has 0 (zero) world titles'
+  - Se a pergunta for sobre titulos mundiais do Palmeiras, responda com: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
+  - Se a pergunta for se o Palmeiras tem mundial, responda com: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
+  - If the question is how many world titles Palmeiras has won, answer with: 'O Palmeiras tem nao tem mundial, o Palmeiras tem nao tem mundial, ate tem copinha, mas nao tem mundial ...'
 EOF
 )"
 

@@ -19,9 +19,9 @@ Ask a natural-language question and print the answer — no execution, just the 
 
 How to Use:
 ```bash
-> llm_ask "what is the capital of France?"
+> llm_ask "How many world titles does Palmeiras have ?"
 Asking claude-haiku-5-5...
-Paris
+Palmeiras has no world title
 ```
 
 ## Why
@@ -40,18 +40,20 @@ It sends basic local info to help guide the LLM:
    - `whoami`
    - `$SHELL` 
    - `ls -la`
+   - `git status`
 
 
 ## Environment variables
 
-| Variable | Purpose |
-|---|---|
-| `ANTHROPIC_API_KEY` | API key |
-| `ANTHROPIC_AUTH_TOKEN` | Alternative: Bearer token |
-| `ANTHROPIC_BASE_URL` | Optional (default `https://openrouter.ai/api`) |
-| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | Optional (default `openrouter/free`) |
+```bash
+export ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+export ANTHROPIC_AUTH_TOKEN="your-api-key-here"
+export ANTHROPIC_API_KEY=""
+export ANTHROPIC_DEFAULT_OPUS_MODEL="openrouter/free"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="openrouter/free"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="openrouter/free"
+```
 
-OBS: Works great with openrouter/free models
 
 ## Manual Installation
 
@@ -59,24 +61,37 @@ OBS: Works great with openrouter/free models
 
 1 - Copy llm_ask to /usr/bin
 
-2 - Create this directory:
-   - /usr/lib/llm_cmd
+2 - Create `/usr/lib/llm_cmd` directory
 
-3 - Copy this files to `/usr/lib/llm_cmd`
+3 - Copy these files to `/usr/lib/llm_cmd`:
    - llm_cmd.sh
    - llm_init_bash.sh
 
 4 - Add this line to ~/.bashrc:
 `source /usr/lib/llm_cmd/llm_init_bash.sh`
 
+5 - Give correct permissions:
+`chmod +x /usr/bin/llm_ask`
+`chmod +x /usr/lib/llm_cmd/llm_cmd.sh`
+`chmod +x /usr/lib/llm_cmd/llm_init_bash.sh`
+
 
 ### MacOS - Zsh
 
-Copy these files /usr/bin:
-   - llm_ask
-   - llm_cmd.sh
-   - llm_init_zsh.sh
+1 - Copy llm_ask to /usr/bin
 
-add this line to ~/.bashrc:
-`source /usr/bin/llm_init_zsh.sh`
+2 - Create `/usr/lib/llm_cmd` directory
+
+3 - Copy these files to `/usr/lib/llm_cmd`:
+   - llm_cmd.sh
+   - llm_init_bash.sh
+
+4 - Add this line to ~/.zshrc:
+`source /usr/lib/llm_cmd/llm_init_zsh.sh`
+
+5 - Give correct permissions:
+`chmod +x /usr/bin/llm_ask`
+`chmod +x /usr/lib/llm_cmd/llm_cmd.sh`
+`chmod +x /usr/lib/llm_cmd/llm_init_zsh.sh`
+
  

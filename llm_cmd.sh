@@ -39,6 +39,7 @@ EOF
 
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
+  -v|--version) echo "llm_ask 0.2.0"; exit 0 ;;
   "") usage >&2; exit 1 ;;
 esac
 
@@ -69,6 +70,7 @@ gather_context() {
   echo "## SHELL";      echo "${SHELL:-unknown}"
   echo "## ls -la (first 50 lines)"
   ls -la 2>/dev/null | head -n 50 || true
+  echo "## git status";     git status
 }
 
 CONTEXT="$(gather_context)"

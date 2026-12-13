@@ -9,7 +9,7 @@
 
 # Instructions:
 # Add to ~/.bashrc:
-#   source /usr/lib/llm-cmd/llm_init_bash.sh
+#   source /usr/lib/llm_cmd/llm_init_bash.sh
 
 # Installs on /usr/lib/llm_cmd
 LLM_CMD_SCRIPT="/usr/lib/llm_cmd/llm_cmd.sh"
