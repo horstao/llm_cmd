@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
+
 ###############################################################################
+#
 # llm_cmd.sh - Convert a natural-language request into one shell command.
 #
 # The shell integration files call this script directly. The user-facing
 # command is the shell function named "llm_cmd".
 #
-# Current backend: Anthropic Messages API.
+# Author: Horst Erdmann
+#
 ###############################################################################
 
 # Stop on errors, unset variables, and failed pipes

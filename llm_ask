@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
-# llm_ask - asks a natural-language question using the Claude API and prints the answer.
+
+###############################################################################
 #
-# Environment variables:
+# LLM_ASK 
+# Asks a natural-language question using the Claude API and prints the answer.
+#
+# Author: Horst Erdmann
+#
+###############################################################################
+
+
+# Required Environment variables:
 #   ANTHROPIC_API_KEY      API key (sent as x-api-key)
 #   ANTHROPIC_AUTH_TOKEN   alternative: Bearer token
 #   ANTHROPIC_BASE_URL     optional (default: https://api.anthropic.com)

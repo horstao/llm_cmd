@@ -49,9 +49,9 @@ It sends basic local info to help guide the LLM:
 export ANTHROPIC_BASE_URL="https://openrouter.ai/api"
 export ANTHROPIC_AUTH_TOKEN="your-api-key-here"
 export ANTHROPIC_API_KEY=""
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="openrouter/free"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="openrouter/free"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="openrouter/free"
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="openrouter/free"
 ```
 
 
