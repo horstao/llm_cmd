@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+
+remove_line() {
+    rc="$1"
+    [ -f "$rc" ] || return 0
+    sed -E -i --follow-symlinks \
+        '\#^[[:space:]]*(source|\.)[[:space:]]+/usr/bin/llm_init_(bash|zsh)\.sh[[:space:]]*$#d' \
+        "$rc"
+}
+
+case "$1" in
+    remove|purge)
+        # template for users created later
+        remove_line /etc/skel/.bashrc
+        remove_line /etc/skel/.zshrc
+
+        # root
+        remove_line /root/.bashrc
+        remove_line /root/.zshrc
+
+        # regular users
+        getent passwd | while IFS=: read -r _ _ uid _ _ home _; do
+            [ "$uid" -ge 1000 ] && [ "$uid" -lt 65534 ] || continue
+            remove_line "$home/.bashrc"
+            remove_line "$home/.zshrc"
+        done
+        ;;
+esac
+
+#DEBHELPER#
+exit 0

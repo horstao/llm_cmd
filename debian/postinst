@@ -1,8 +1,7 @@
 #!/bin/bash
 set -e
 
-BASH_INIT="source /usr/lib/llm_cmd/llm_init_bash.sh"
-ZSH_INIT="source /usr/lib/llm_cmd/llm_init_zsh.sh"
+BASH_INIT="source /usr/bin/llm_init_bash.sh"
 
 add_source_line() {
     local rc_file="$1"
