@@ -24,11 +24,9 @@ pkg=$(dpkg-parsechangelog -S Source)
 ver=$(dpkg-parsechangelog -S Version)
 
 # Move only this build's files (.deb, .buildinfo, .changes)
-rm -rf dist
-mkdir -p dist
-mv -f ../llm-cmd*.deb dist/
-mv -f ../llm-cmd*.buildinfo dist/
-mv -f ../llm-cmd*.changes dist/
+mv -f ../llm-cmd*.deb llm-cmd_latest.deb
+rm ../llm-cmd*.buildinfo
+rm ../llm-cmd*.changes
 
 # Cleanup
 debian/rules clean
