@@ -13,12 +13,15 @@ curl -fsSLO https://github.com/horstao/llm_cmd/raw/main/llm-cmd_latest.deb \
 
 How to Use:
 ```bash
+> export ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+> export ANTHROPIC_AUTH_TOKEN="your-api-key-here"
+> export ANTHROPIC_API_KEY=""
+> export ANTHROPIC_DEFAULT_HAIKU_MODEL="openrouter/free"
+
 > llm_cmd "list the 5 largest files in this folder"
 Asking claude-haiku-5-5...
 
-find . -maxdepth 1 -type f -exec stat -f '%z %N' {} + | sort -rn | head -n 5
-
-Press Enter to run, Ctrl+C to cancel 
+> find . -maxdepth 1 -type f -exec stat -f '%z %N' {} + | sort -rn | head -n 5 <YOU PRESS ENTER>
 
 ```
 
@@ -116,3 +119,9 @@ Create .deb Package:
 ```bash
 bash scripts/build_deb.sh
 ```   
+
+
+## Next Steps 
+  - Fix and test Zsh support 
+  - Add YOLO mode (no need for enter)
+  - Improve harness with more info such as Docker, k8s and npm
